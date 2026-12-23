@@ -79,11 +79,11 @@ footer{padding-bottom:48px}
 <div class="wrap hero">
 <div>
 <h1>Quantum computers aren't a threat to Bitcoin yet, but the gap is closing fast</h1>
-<p class="lede">No machine today can break Bitcoin's signatures. In 2026, though, published estimates of the hardware needed fell from millions of qubits to tens of thousands, and Bitcoin's fix is still a draft. Up to a third of all coins sit at addresses whose public keys are already visible.</p>
+<p class="lede">No machine today can break Bitcoin's signatures. In 2026, though, published estimates of the hardware needed fell from millions of qubits to tens of thousands, and Bitcoin's fix is still a draft. A US security warning on 2 December was enough to knock about a quarter off the price in three days. Roughly 28–33% of all coins still sit at addresses whose public keys are visible.</p>
 <div class="figs">
 <div class="fg"><b>19,400</b><span>physical qubits to break one key (IonQ estimate, Sep 2026)</span></div>
 <div class="fg"><b>~1,100</b><span>physical qubits on 2026's best machines (about 1,000–1,200)</span></div>
-<div class="fg"><b>1.9–6.9M</b><span>BTC with exposed public keys, depending on definition</span></div>
+<div class="fg"><b>5.6–6.6M</b><span>BTC with exposed public keys (Glassnode and CryptoQuant, Dec 2026)</span></div>
 </div>
 </div>
 <div class="chart">
@@ -134,16 +134,16 @@ footer{padding-bottom:48px}
 <div>
 <h3>How much is exposed</h3>
 <div class="bars" id="bars"></div>
-<p class="note">The estimates differ in what they count. The narrowest is a daily on-node measurement. The broadest also counts hashed addresses whose keys were revealed by reuse. About 1.7M BTC sits in P2PK outputs, including roughly 1M attributed to Satoshi that will almost certainly never move.</p>
+<p class="note">Exposure is falling fast. In the first half of December, Binance and Upbit moved more than 700,000 BTC to addresses with hidden keys, and Glassnode counts a fall of about 1.56M BTC in the 30 days to 20 December. What can't fall is the roughly 2.3M BTC that is dormant, lost or Satoshi-era, including about 1.7M in P2PK outputs. Providers count differently and their snapshots disagree by up to 1M BTC, so treat these as upper bounds.</p>
 </div>
 </div>
 </div></section>
 
 <section class="band" id="when"><div class="wrap two">
 <div>
-<h2>Experts give roughly even odds within 10–15 years</h2>
+<h2>Experts give roughly even odds within 10–15 years, and governments are moving sooner</h2>
 <p>The Global Risk Institute's 2025 survey of 26 experts put the chance of a cryptographically relevant quantum computer at <strong>28–49% within 10 years</strong> and <strong>51–70% within 15</strong>. That was the highest 10-year estimate in the survey's history, and it was taken <em>before</em> the 2026 papers cut resource estimates again.</p>
-<p>Google's March 2026 paper urged crypto communities to begin moving to post-quantum cryptography "without delay". Press coverage reported that Google puts about a 10% chance on such a machine by 2032 and is preparing its own transition for 2029.</p>
+<p>On 2 December 2026 the NSA told operators of national security systems to speed up their move to post-quantum cryptography, while saying the findings posed no "immediate and widespread threat". Google's March 2026 paper had already urged crypto communities to begin moving to post-quantum cryptography "without delay". Press coverage reported that Google puts about a 10% chance on such a machine by 2032 and is preparing its own transition for 2029.</p>
 <p class="note">These are forecasts, not measurements. A majority of surveyed experts also said covert state or corporate work could pull the date in by two years or more.</p>
 </div>
 <div>
@@ -155,9 +155,10 @@ footer{padding-bottom:48px}
 
 <section class="band" id="fix"><div class="wrap two">
 <div>
-<h2>Bitcoin's fix is a draft that doesn't yet add quantum-safe signatures</h2>
-<p><strong>BIP-360 (P2MR, Pay-to-Merkle-Root)</strong> was merged into the BIP repository as a <em>Draft</em> on 11 February 2026. It is a new output type that drops Taproot's key-path spend, so public keys are no longer exposed at rest. It does <strong>not</strong> add post-quantum signatures, and it doesn't protect a transaction while it waits to confirm. It is not active on mainnet and has no activation date.</p>
-<p>Post-quantum signature schemes (NIST's ML-DSA, SLH-DSA and FN-DSA, plus Bitcoin-specific drafts such as SHRINCS) haven't been chosen. Their signatures are 10–100+ times larger, which raises fees and reduces how many transactions fit in a block.</p>
+<h2>Bitcoin's fix is still a set of drafts, though developers have now made it their top priority</h2>
+<p><strong>BIP-360 (P2MR, Pay-to-Merkle-Root)</strong> was merged into the BIP repository as a <em>Draft</em> on 11 February 2026. It is a new output type that drops Taproot's key-path spend, so public keys are no longer exposed at rest. It does <strong>not</strong> add post-quantum signatures, and it doesn't protect a transaction while it waits to confirm. Version 0.13.0 (December 2026) is still a Draft, with no activation date and no code in Bitcoin Core.</p>
+<p><strong>December 2026:</strong> on 3 December, nine long-standing Bitcoin Core contributors, including Pieter Wuille, Matt Corallo and Tim Ruffing, said as individuals that post-quantum signatures are their top priority, and pledged draft proposals by the <strong>end of January 2027</strong>. On 17 December, Wuille published a revised design, "Waystone": P2MR outputs that accept P-521 Schnorr signatures, the hash-based SHRINCS scheme (numbered BIP-363 on 15 December, not yet merged), or a hybrid of the two.</p>
+<p>No signature scheme has been adopted. A competing pull request would add NIST's ML-DSA-65 inside P2MR and is also still open. Their signatures are 10–100+ times larger, which raises fees and reduces how many transactions fit in a block.</p>
 </div>
 <div>
 <h3>The hardest question: freeze vulnerable coins, or let them be stolen?</h3>
@@ -166,16 +167,16 @@ footer{padding-bottom:48px}
 <li><strong>For a freeze:</strong> lost coins make everyone else's worth slightly more. Coins stolen by a quantum attacker and dumped on the market make everyone else's worth less.</li>
 <li><strong>Against a freeze:</strong> critics call it "confiscation, full stop", and it breaks Bitcoin's core promise that no one can take your coins.</li>
 </ul>
-<p class="note">Lopp has said BIP-361 is "a rough sketch", not ready for adoption: "I don't like it myself. I wrote it because I like the alternative even less."</p>
+<p class="note">BIP-361 is still a Draft as of December 2026. Lopp has said it is "a rough sketch", not ready for adoption: "I don't like it myself. I wrote it because I like the alternative even less."</p>
 </div>
 </div></section>
 
 <section class="band" id="markets"><div class="wrap two">
 <div>
-<h2>For marketplaces, the first hit is likely to be on price, before any theft</h2>
-<p>A credible hardware milestone, or a fight over freezing coins, could hit prices long before any coins are stolen. The supply at stake (a fifth to a third of all BTC) is far larger than any previous exchange hack.</p>
+<h2>For marketplaces, the first hit has already landed, on price rather than on coins</h2>
+<p>After the NSA warning on 2 December, BTC fell about 26% between 2 and 5 December (21Shares). Reports of the low differ, from about $52,000 to about $41,000. No coins were stolen and no key was broken. Commentary had moved back to demand by mid-December, but the episode shows how a headline alone can move the market. The supply at stake, over a quarter of all BTC, is far larger than any previous exchange hack.</p>
 <ul>
-<li><strong>Price shock from announcements:</strong> include a quantum-milestone scenario in your liquidity and margin stress tests.</li>
+<li><strong>Price shock from announcements:</strong> use the December 2026 move (about a 26% fall in three days) as a baseline scenario in your liquidity and margin stress tests.</li>
 <li><strong>Risk of a chain split:</strong> a disputed freeze could split the chain. Decide your policy on listing and crediting each chain in advance.</li>
 <li><strong>Custody exposure:</strong> list the holdings in Taproot, P2PK or reused addresses. That list is your key-exposed balance.</li>
 </ul>
@@ -185,22 +186,25 @@ footer{padding-bottom:48px}
 <ol class="steps">
 <li>Stop reusing addresses, in hot and cold wallets alike.</li>
 <li>Keep long-term cold storage in unspent P2WPKH (<code>bc1q…</code>) addresses, not Taproot, until a quantum-resistant output type is active.</li>
-<li>Track BIP-360, BIP-361 and the signature drafts on the bitcoin-dev mailing list and in the BIP repository.</li>
+<li>Watch for the developers' draft proposals, due by the end of January 2027, and track BIP-360, BIP-361 and BIP-363 on Delving Bitcoin, the bitcoin-dev mailing list and in the BIP repository.</li>
+<li>Move coins off reused addresses now, as Binance and Upbit did. It's the one step that cuts exposure without waiting for a soft fork.</li>
 <li>Agree your position on freezing coins and on a chain split before you're forced to decide under pressure.</li>
-<li>Re-check the hardware estimates every quarter. They moved twice in 2026.</li>
+<li>Re-check the hardware estimates every quarter. They moved twice in 2026, though no new estimate appeared between September and late December.</li>
 </ol>
 </div>
 </div></section>
 
 <footer class="band" id="sources"><div class="wrap">
 <h2>Sources and caveats</h2>
-<p class="note">Researched 5 December 2026. Several figures come from secondary coverage, not the primary papers, and are marked as such. Check the primary papers before quoting a specific number. This is a general explainer, not investment advice.</p>
+<p class="note">First researched 5 December 2026; figures re-checked 23 December 2026. Several figures come from secondary coverage, not the primary papers, and are marked as such. Check the primary papers before quoting a specific number. This is a general explainer, not investment advice.</p>
 <ul class="src">
 <li>Google Research, <a href="https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/">Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly</a> (Mar 2026); paper: <a href="https://arxiv.org/pdf/2603.28846">arXiv 2603.28846</a></li>
-<li>IonQ, <a href="https://www.ionq.com/blog/the-first-full-stack-blueprint-for-breaking-256-bit-elliptic-curve-signatures">Full-stack blueprint for breaking 256-bit elliptic-curve signatures</a>; coverage: <a href="https://thequantuminsider.com/2026/09/08/ionq-estimates-20000-qubit-machine-could-break-bitcoin-secp256k1-26-days/">The Quantum Insider</a> (Sep 2026)</li>
+<li>IonQ, <a href="https://www.ionq.com/blog/the-first-full-stack-blueprint-for-breaking-256-bit-elliptic-curve-signatures">Full-stack blueprint for breaking 256-bit elliptic-curve signatures</a>; paper: <a href="https://arxiv.org/pdf/2609.05625">arXiv 2609.05625</a>; coverage: <a href="https://thequantuminsider.com/2026/09/08/ionq-estimates-20000-qubit-machine-could-break-bitcoin-secp256k1-26-days/">The Quantum Insider</a> (Sep 2026)</li>
 <li>Neutral-atom estimate (Oratomic and Caltech, about 26,000 qubits) via <a href="https://quantumcomputingreport.com/the-decryption-threshold-re-estimating-the-quantum-threat-to-blockchain-infrastructure/">Quantum Computing Report</a> (secondary)</li>
 <li>Webber et al. (2022) and Roetteler et al. (2017), as summarised in <a href="https://arxiv.org/pdf/2606.14484">Quantum Horizon, arXiv 2606.14484</a></li>
-<li>Exposure: <a href="https://arxiv.org/html/2608.22924">arXiv 2608.22924</a>; <a href="https://bykaranteli.com/quantum">daily on-node measurement</a>; <a href="https://onrampbitcoin.com/knowledge-center/which-bitcoin-is-vulnerable-to-quantum-computing-address-types-exposure-tiers-and-what-you-can-do">Onramp explainer</a> (secondary)</li>
+<li>Exposure: <a href="https://theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839">The Block on CryptoQuant</a> (16 Dec 2026); <a href="https://cryptobriefing.com/glassnode-bitcoin-quantum-exposed-supply-drop/">Crypto Briefing on Glassnode</a>; <a href="https://insights.glassnode.com/measuring-bitcoins-quantum-exposed-supply/">Glassnode methodology</a>; irreducible share from <a href="https://arxiv.org/html/2608.22924">arXiv 2608.22924</a></li>
+<li>December sell-off: <a href="https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000">CoinDesk</a>, <a href="https://www.21shares.com/en-eu/insights/bitcoin-outlook-december-2026">21Shares</a>, <a href="https://www.forbes.com/sites/murtuza-merchant/2026/12/03/quantum-alarm-leaves-bitcoin-racing-to-pick-its-next-lock/">Forbes</a></li>
+<li>Developer statement and Waystone: <a href="https://www.bankless.com/read/news/nine-bitcoin-developers-make-post-quantum-signatures-their-top-priority">Bankless</a>, <a href="https://www.tftc.io/waystone-bitcoin-post-quantum-upgrade-wuille-shrincs">TFTC</a>, <a href="https://cryptoslate.com/bitcoin-developers-identify-three-changes-needed-to-enable-quantum-resistant-transactions/">CryptoSlate</a>; BIP-360 v0.13.0 and ML-DSA pull request via <a href="https://www.quantumcrypto.dev/explained/bip-360-361/">quantumcrypto.dev</a> (secondary; verify in bitcoin/bips)</li>
 <li>BIP-360: <a href="https://www.forbes.com/sites/digital-assets/2026/02/23/bitcoin-took-its-first-step-against-quantum-computers/">Forbes</a>, <a href="https://www.spark.money/research/bitcoin-bip-360-quantum-resistant-address-format">Spark research</a>; verify against the official bitcoin/bips repository</li>
 <li>BIP-361: <a href="https://cointelegraph.com/news/bitcoin-devs-and-researchers-propose-freezing-quantum-vulnerable-coins-bip-361">Cointelegraph</a>, <a href="https://decrypt.co/364450">Decrypt</a>, <a href="https://www.theblock.co/news/ecosystems/2026-04-15-bitcoin-researchers-propose-phased-sunset-of-legacy-signatures-to-address-quantum-risks-397556">The Block</a>; Lopp, <a href="https://groups.google.com/g/bitcoindev/c/uUK6py0Yjq0">Against Allowing Quantum Recovery of Bitcoin</a></li>
 <li>Global Risk Institute, <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">Quantum Threat Timeline Report 2025</a></li>
@@ -251,10 +255,11 @@ const draw=()=>{
 const ro=new ResizeObserver(draw);ro.observe(s);
 
 const bars=[
- {l:'Daily on-node count (narrow)',v:1.9},
- {l:'P2PK outputs alone',v:1.7},
- {l:'Middle estimates',v:5,t:'4–6M'},
- {l:'arXiv 2608.22924 (broad)',v:6.9,o:1}
+ {l:'P2PK outputs (Satoshi era)',v:1.7},
+ {l:'Irreducible: dormant or lost',v:2.3},
+ {l:'Glassnode, 20 Dec 2026',v:5.61,o:1},
+ {l:'CryptoQuant, 13 Dec 2026',v:6.35},
+ {l:'Glassnode, 14 Dec 2026',v:6.64}
 ];
 const mx=7;
 document.getElementById('bars').innerHTML=bars.map(b=>`<div class="bar"><span>${b.l}</span><i class="${b.o?'o':''}" style="width:${b.v/mx*100}%"></i><em>${b.t||b.v+'M'} BTC</em></div>`).join('');
