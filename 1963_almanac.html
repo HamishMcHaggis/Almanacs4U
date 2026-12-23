@@ -220,7 +220,7 @@
       <div class="table-scroll"><table id="invent-table"></table></div>
       <div class="subhead">Space and science firsts of 1963</div>
       <div class="table-scroll"><table id="space-table"></table></div>
-      <div class="note"><b>Adjacent:</b> the computer mouse was a working prototype by 1963 but was not patented until 1967, and the cassette, shown to the world at the 1963 Berlin Radio Show, reached the US the following year.</div>
+      <div class="note"><b>Adjacent:</b> the computer mouse was conceived in 1963, with the first prototype usually dated to 1964; its patent was filed in 1967 and granted in 1970. The cassette, shown to the world at the 1963 Berlin Radio Show, reached the US the following year.</div>
     </section>
 
     <section class="panel" id="sep24" role="tabpanel">
@@ -241,7 +241,7 @@
       <p class="panel-intro">What topped the charts, won the big prize, and entered the language in 1963.</p>
       <div class="cards">
         <div class="card"><div class="c-label">Word of the year</div><div class="c-value"><a href="https://en.wikipedia.org/wiki/Beatlemania" target="_blank" rel="noopener">Beatlemania</a></div><p>The term was coined in 1963 as the Beatles took over Britain; a promoter is said to have used it in Glasgow that October.</p></div>
-        <div class="card"><div class="c-label">Year's biggest single (US)</div><div class="c-value"><a href="https://en.wikipedia.org/wiki/Sugar_Shack" target="_blank" rel="noopener">Sugar Shack</a><a class="play" href="https://www.youtube.com/results?search_query=Sugar+Shack+Jimmy+Gilmer+and+the+Fireballs" target="_blank" rel="noopener" aria-label="Listen on YouTube">&#9654; Listen</a></div><p>Jimmy Gilmer and the Fireballs topped Billboard's year-end chart for 1963, five weeks at number one.</p></div>
+        <div class="card"><div class="c-label">Year's biggest single (US)</div><div class="c-value"><a href="https://en.wikipedia.org/wiki/Surfin%27_U.S.A._(song)" target="_blank" rel="noopener">Surfin' U.S.A.</a><a class="play" href="https://www.youtube.com/results?search_query=Surfin+USA+The+Beach+Boys" target="_blank" rel="noopener" aria-label="Listen on YouTube">&#9654; Listen</a></div><p>The Beach Boys topped Billboard's year-end chart for 1963. The year's longest run at number one was Sugar Shack by Jimmy Gilmer and the Fireballs, with five weeks.</p></div>
         <div class="card"><div class="c-label">Year's biggest single (UK)</div><div class="c-value"><a href="https://en.wikipedia.org/wiki/She_Loves_You" target="_blank" rel="noopener">She Loves You</a><a class="play" href="https://www.youtube.com/results?search_query=She+Loves+You+The+Beatles" target="_blank" rel="noopener" aria-label="Listen on YouTube">&#9654; Listen</a></div><p>The Beatles' single was Britain's best-selling record of 1963, and the biggest seller of the decade.</p></div>
         <div class="card"><div class="c-label">Year's biggest single (AU)</div><div class="c-value"><a href="https://en.wikipedia.org/wiki/I_Want_to_Hold_Your_Hand" target="_blank" rel="noopener">I Want to Hold Your Hand</a><a class="play" href="https://www.youtube.com/results?search_query=I+Want+to+Hold+Your+Hand+The+Beatles" target="_blank" rel="noopener" aria-label="Listen on YouTube">&#9654; Listen</a></div><p>The Beatles led Australia's year-end chart for 1963, holding number one into early 1964 (Kent Music Report).</p></div>
         <div class="card"><div class="c-label">Number one on this date</div><div class="c-value"><a href="https://en.wikipedia.org/wiki/Blue_Velvet_(song)" target="_blank" rel="noopener">Blue Velvet</a><a class="play" href="https://www.youtube.com/results?search_query=Blue+Velvet+Bobby+Vinton" target="_blank" rel="noopener" aria-label="Listen on YouTube">&#9654; Listen</a></div><p>On 24 September 1963 Bobby Vinton led the US Hot 100. In Britain, <a href="https://en.wikipedia.org/wiki/She_Loves_You" target="_blank" rel="noopener">She Loves You</a> by the Beatles held number one. <a class="play" href="https://www.youtube.com/results?search_query=She+Loves+You+The+Beatles" target="_blank" rel="noopener" aria-label="Listen on YouTube">&#9654; Listen (UK)</a></p></div>
@@ -372,8 +372,8 @@ const data = {
   rows:[
     {thing:"Compact Cassette",who:"Philips · Netherlands",why:"Unveiled at the Berlin Radio Show, the small tape and matching players made recorded music cheap and portable.",url:W+"Cassette_tape"},
     {thing:"Touch-Tone telephone",who:"Bell System · USA",why:"A push-button keypad sending audio tones began to replace the rotary dial, connecting calls faster.",url:W+"Push-button_telephone"},
-    {thing:"Computer mouse",who:"Douglas Engelbart, SRI · USA",why:"The first prototype of the pointing device, conceived in 1963; the patent followed in 1967.",url:W+"Computer_mouse"},
-    {thing:"Hypertext",who:"Ted Nelson · USA",why:"Coined the term for linked, non-linear text, an idea at the root of the web.",url:W+"Hypertext"},
+    {thing:"Computer mouse (conceived)",who:"Douglas Engelbart, SRI · USA",why:"Engelbart noted the idea in November 1963. The first prototype is usually dated to 1964; the patent was filed in 1967 and granted in 1970.",url:W+"Computer_mouse"},
+    {thing:"Hypertext (borderline)",who:"Ted Nelson · USA",why:"Coined the term for linked, non-linear text, an idea at the root of the web. Often dated to 1963, but first published in 1965.",url:W+"Hypertext"},
     {thing:"Lava lamp",who:"Edward Craven Walker · UK",why:"The \"Astro\" lamp, a fixture of 1960s design, still made by his company Mathmos.",url:W+"Lava_lamp"},
     {thing:"Valium (diazepam)",who:"Roche · Switzerland",why:"Introduced in 1963; it became one of the most prescribed drugs of its era.",url:W+"Diazepam"},
     {thing:"Measles vaccine",who:"John Enders and colleagues · USA",why:"The first measles vaccine is licensed, a major public-health advance.",url:W+"Measles_vaccine"},
@@ -388,13 +388,12 @@ const data = {
   ]},
   sep24:{cols:[{key:"year",label:"Year",cls:"year"},{key:"event",label:"Event",cls:"work",link:true}],
   rows:[
-    {year:1789,event:"The US Congress passes the Judiciary Act, creating the federal courts and the Supreme Court.",url:W+"Judiciary_Act_of_1789"},
+    {year:1789,event:"President Washington signs the Judiciary Act, establishing the federal court system and organising the Supreme Court.",url:W+"Judiciary_Act_of_1789"},
     {year:1852,event:"Henri Giffard makes the first powered, steerable airship flight, near Paris.",url:W+"Henri_Giffard"},
     {year:1869,event:"\"Black Friday\": a gold-cornering scheme by Fisk and Gould collapses the US gold market.",url:W+"Black_Friday_(1869)"},
     {year:1906,event:"Theodore Roosevelt proclaims Devils Tower the first US national monument.",url:W+"Devils_Tower"},
     {year:1929,event:"Jimmy Doolittle flies the first entirely instrument-guided \"blind\" flight.",url:W+"Jimmy_Doolittle"},
     {year:1932,event:"The Poona Pact is signed by Gandhi and Ambedkar over electorates for India's depressed classes.",url:W+"Poona_Pact"},
-    {year:1944,event:"The Allied retreat from Arnhem ends Operation Market Garden in failure.",url:W+"Operation_Market_Garden"},
     {year:1948,event:"Soichiro Honda founds the Honda Motor Company in Japan.",url:W+"Honda"},
     {year:1957,event:"Eisenhower sends federal troops to enforce desegregation at Little Rock; Camp Nou opens in Barcelona.",url:W+"Little_Rock_Nine"},
     {year:1960,event:"The USS Enterprise, the first nuclear-powered aircraft carrier, is launched.",url:W+"USS_Enterprise_(CVN-65)"},
